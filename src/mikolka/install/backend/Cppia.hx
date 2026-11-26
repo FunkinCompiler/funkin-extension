@@ -21,23 +21,18 @@ class Cppia {
 		HaxeHelper.checkVshaxeHaxelib(() -> {
 			Vscode.window.withProgress({location: ProgressLocation.Notification, cancellable: false, title: Language.CPPIA_GENERATING_REFERENCE},
 				(msg, cancel) -> new Promise((resolve, reject) -> {
-					var haxe_bin = HaxeHelper.getHaxeExecutable().shellPath();
 					var current_manifest = MetadataParser.readActiveMetadata();
 					if (current_manifest.cppiaHxmlFile != null) {
 						var hxml_path = Path.join([VsCodeConfig.instance.HAXELIB_PATH, current_manifest.hxmlFile]).shellPath();
-						var did_set_haxelib =  Process.setHaxelibPath(VsCodeConfig.instance.HAXELIB_PATH);
-						if(did_set_haxelib){
 
-							@:privateAccess
-							var did_compile = Process.checkCommand('$haxe_bin $hxml_path -D scriptable', VsCodeConfig.instance.HAXELIB_PATH);
-							if (did_compile) {
-								FileManager.deleteDirRecursively(Path.join([VsCodeConfig.instance.HAXELIB_PATH, "bin"]));
-								patchExportInfoPaths(Path.join([VsCodeConfig.instance.HAXELIB_PATH, "export_classes.info"]));
-								resolve(null);
-							} 
-							else reject(Language.CPPIA_FAILED_TO_GENERATE);
-						}
-						else reject(Language.CPPIA_FAILED_TO_GENERATE);
+						@:privateAccess
+						var did_compile = Process.runHaxeCommand(['$hxml_path', '-D', 'scriptable'], VsCodeConfig.instance.HAXELIB_PATH);
+						if (did_compile) {
+							FileManager.deleteDirRecursively(Path.join([VsCodeConfig.instance.HAXELIB_PATH, "bin"]));
+							patchExportInfoPaths(Path.join([VsCodeConfig.instance.HAXELIB_PATH, "export_classes.info"]));
+							resolve(null);
+						} else
+							reject(Language.CPPIA_FAILED_TO_GENERATE);
 					} else
 						reject(Language.CPPIA_NOT_SUPPORTED);
 				}))

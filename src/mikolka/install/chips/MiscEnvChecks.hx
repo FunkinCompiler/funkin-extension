@@ -23,5 +23,7 @@ class MiscEnvChecks {
 			resolve();
 	}
 
-
+	public static function waitForVsHaxe(resolve:Void->Void, deny:String->Void, ctx:TaskChips) {
+		HaxeHelper.checkVshaxeHaxelib(resolve,deny);
+	}
 }

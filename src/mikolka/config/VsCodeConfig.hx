@@ -14,6 +14,10 @@ class VsCodeConfig {
     function get_FCPKG_SOURCES():Array<String> {
         return projectConfig.get("funkinCompiler.fcpkgSources",[""]);
     }            
+    public var FC_CLASSPATHS(get,null):Array<String>;
+    function get_FC_CLASSPATHS():Array<String> {
+        return projectConfig.get("funkinCompiler.classPaths",[]);
+    }            
     public var DEBUG(get,null):Bool;
     function get_DEBUG():Bool {
         return projectConfig.get("funkinCompiler.debug",false);
@@ -34,6 +38,7 @@ class VsCodeConfig {
     function set_HAXELIB_PATH(value:String):String {
         _haxelib_path = value;
         projectConfig.update("funkinCompiler.haxelibPath",value,true);
+        HaxeHelper.applyHaxelibPath(true);
         return value;
     }
     function set_GAME_PATH(value:String):String {

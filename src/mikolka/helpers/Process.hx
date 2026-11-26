@@ -1,5 +1,6 @@
 package mikolka.helpers;
 
+import haxe.DynamicAccess;
 import mikolka.config.VsCodeConfig;
 import haxe.extern.EitherType;
 import js.node.Buffer;
@@ -36,11 +37,12 @@ class Process {
 		}
 		return code == 0;
 	}
-
-	public static function setHaxelibPath(path:String):Bool {
-		var proc = ChildProcess.spawnSync(HaxeHelper.getHaxelibExecutable(), ["setup", path.shellPath()], {
+	public static function runHaxeCommand(args:Array<String>, cwd:Null<String> = null):Bool {
+		var proc = ChildProcess.spawnSync(HaxeHelper.getHaxeExecutable().shellPath(),args, {
+			cwd: cwd,
 			stdio: Pipe,
-			shell: true
+			shell: true,
+			env: HaxeHelper.getHaxeEnvVars()
 		});
 		var code = proc.status;
 		if (code != 0) {
@@ -48,6 +50,8 @@ class Process {
 		}
 		return code == 0;
 	}
+
+
 
 	
 	public static function runCommand(execName:String, args:Array<String> = null, cwd:Null<String> = null, onInput:String->Void, onComplete:Void->Void) {
@@ -69,12 +73,13 @@ class Process {
 		});
 	}
 
-	public static function spawnSyncProcess(execName:String, args:Array<String> = null):String {
+	public static function spawnSyncProcess(execName:String, args:Array<String> = null,env:DynamicAccess<String> = null):String {
 		var out = "";
 
 		var proc = ChildProcess.spawnSync(execName.shellPath(), args, {
 			stdio: Pipe,
-			shell: true
+			shell: true,
+			env: env
 		});
 
 		if (hadData(proc.stdout))

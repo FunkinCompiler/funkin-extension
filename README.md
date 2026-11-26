@@ -137,7 +137,7 @@ As CPPIA scripts are gaining on popularity, Funkin Compiler has a dedicated task
             "sourcePath": "cppia-src",
             // Path to the output file to generate.
             "cppiaOutFile": "code.cppia",
-            // List of classes to compile. Unless you have a specific list don't add this field
+            // List of classes to compile. Unless you have a specific list, don't add this field
             // By default, Funkin Compiler will simply compile all classes 
             //"classesToCompile": [],
             "problemMatcher": []

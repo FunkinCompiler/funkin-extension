@@ -5,13 +5,13 @@ import sys.FileSystem;
 import haxe.io.Path;
 import sys.io.File;
 
-class GitignoreParser {
+class FunkignoreParser {
 	private var patterns:Array<GitignorePattern> = [];
 
-	public static function loadCurrentIgnores(mod_root:String):Null<GitignoreParser> {
+	public static function loadCurrentIgnores(mod_root:String):Null<FunkignoreParser> {
 		if (FileSystem.exists(Path.join([mod_root, ".funkignore"]))) {
 			try {
-				var ret = new GitignoreParser();
+				var ret = new FunkignoreParser();
 				ret.loadFromFile(Path.join([mod_root, ".funkignore"]));
 				ret.patterns.push({
 					pattern: ".funkignore",
@@ -28,19 +28,19 @@ class GitignoreParser {
 	}
 
 	/**
-	 * Load and parse a .gitignore file
+	 * Load and parse a .funkignore file
 	 */
 	public function loadFromFile(filePath:String):Void {
 		try {
 			var content = File.getContent(filePath);
 			parseContent(content);
 		} catch (e:Dynamic) {
-			throw 'Failed to read .gitignore file: $filePath';
+			throw 'Failed to read .funkignore file: $filePath';
 		}
 	}
 
 	/**
-	 * Parse .gitignore content directly from a string
+	 * Parse .funkignore content directly from a string
 	 */
 	public function parseContent(content:String):Void {
 		patterns = [];
@@ -282,9 +282,7 @@ class GitignoreParser {
 	public function new() {}
 }
 
-/**
- * Internal structure for gitignore patterns
- */
+
 private typedef GitignorePattern = {
 	pattern:String,
 	isNegation:Bool,

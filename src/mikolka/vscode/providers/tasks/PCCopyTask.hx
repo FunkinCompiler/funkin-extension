@@ -8,7 +8,7 @@ import shared.FileManager;
 import mikolka.vscode.definitions.tasks.AdbCopyTaskDefinition;
 import mikolka.vscode.definitions.DisposableProvider;
 import mikolka.config.VsCodeConfig;
-import mikolka.config.GitignoreParser;
+import mikolka.config.FunkignoreParser;
 import js.lib.Promise;
 import haxe.io.Path;
 import vscode.ProviderResult;
@@ -58,7 +58,7 @@ class PCCopyTask extends DisposableProvider {
 	}
 
 	public static function syncRec(from:String, to:String, onFileCopied:String->Void = null, onFIleRemoved:String->Void) {
-		var ignores = GitignoreParser.loadCurrentIgnores(from);
+		var ignores = FunkignoreParser.loadCurrentIgnores(from);
 		FileSystem.createDirectory(from);
 		FileManager.scanDirectory(from, s -> {
 

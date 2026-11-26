@@ -19,7 +19,9 @@ class SetHaxelibCommand extends DisposableCommand {
 		fcpkg = context.getGlobalStore();
 		ctx = context;
 		cfg = VsCodeConfig.instance;
-		addDisposable(makeCommand("setHaxelib", context, command_setHaxelib));
+		HaxeHelper.activate(context,() -> {
+			addDisposable(makeCommand("setHaxelib", context, command_setHaxelib));
+		});
 	}
 
 	function command_setHaxelib() {
@@ -72,15 +74,11 @@ class SetHaxelibCommand extends DisposableCommand {
 
 	function setHaxelibPath(full_path:String) {
 		HaxeHelper.checkVshaxeHaxelib(() -> {
-			var result = Process.setHaxelibPath(full_path);
-			if (!result)
-				Interaction.displayError(Language.FAILED_TO_SET_HAXELIB_PATH);
-			else {
-				cfg.HAXELIB_PATH = full_path;
-				trace(full_path);
-				trace(cfg.HAXELIB_PATH);
-				Vscode.commands.executeCommand("haxe.restartLanguageServer");
-			}
+			cfg.HAXELIB_PATH = full_path;
+			HaxeHelper.applyHaxelibPath();
+			trace(cfg.HAXELIB_PATH);
+			Vscode.commands.executeCommand("haxe.restartLanguageServer");
+		
 		}, (reason) -> {
 			Interaction.displayError(reason);
 		});

@@ -1,1 +1,8 @@
+# This is basically .gitignore for Funkin Compiler
+# Here you can exclude/include files to copy when copying your mod to install it (Most notably to mobile)
+
+# Exclude the source code for CPPIA libraries
 cppia-src
+
+# Exclude source files for graphics
+# art

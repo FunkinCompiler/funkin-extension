@@ -1,5 +1,6 @@
 package mikolka.vscode.providers.tasks;
 
+import js.node.ChildProcess;
 import sys.FileSystem;
 import mikolka.install.backend.Cppia;
 import mikolka.install.backend.Cppia.CppiaMake;
@@ -21,6 +22,7 @@ import vscode.CustomExecution;
 class CppiaMakeTask extends DisposableProvider {
 	// This configures the code for the task
 	static var tools:ExternalStorageTools;
+
 	/**
 	 * Creates a CustomExecution object for the "Compile current V-Slice mod"task.
 	 * 
@@ -36,9 +38,9 @@ class CppiaMakeTask extends DisposableProvider {
 			} else {
 				var full_project_path = Vscode.workspace.workspaceFolders[0].uri.fsPath;
 				var compileConfig:CppiaMake = {
-					sourcePath: Path.join([full_project_path,manifest.sourcePath]),
+					sourcePath: Path.join([full_project_path, manifest.sourcePath]),
 					classesToCompile: manifest.classesToCompile,
-					cppiaOutFile: Path.join([full_project_path,manifest.cppiaOutFile])
+					cppiaOutFile: Path.join([full_project_path, manifest.cppiaOutFile])
 				};
 
 				// Pulling the config in case the tasks missed those
@@ -46,18 +48,33 @@ class CppiaMakeTask extends DisposableProvider {
 
 				if (compileConfig.classesToCompile.isNull())
 					compileConfig.classesToCompile = Cppia.buildClassNames(compileConfig.sourcePath);
-				if(!FileSystem.exists(Path.join([VsCodeConfig.instance.HAXELIB_PATH, "export_classes.info"]))) 
+				if (!FileSystem.exists(Path.join([VsCodeConfig.instance.HAXELIB_PATH, "export_classes.info"])))
 					Cppia.compileExportClasses();
 
-				var hxml_path = Cppia.makeCppiaHxml(tools,compileConfig);
-				if(hxml_path == null){
+				var hxml_path = Cppia.makeCppiaHxml(tools, compileConfig);
+				if (hxml_path == null) {
 					reject(Language.CPPIA_NOT_SUPPORTED);
 					return;
 				}
 				accept(OutputTerminal.makeTerminal(struct -> {
-					var out = Process.spawnSyncProcess(HaxeHelper.getHaxeExecutable(),
-						[hxml_path.shellPath()]);
-						struct.writeLine(out);
+					var proc = ChildProcess.spawnSync(HaxeHelper.getHaxeExecutable().shellPath(), [hxml_path.shellPath()], {
+						stdio: Pipe,
+						shell: true,
+						env: HaxeHelper.getHaxeEnvVars()
+					});
+					@:privateAccess {
+						if (Process.hadData(proc.stdout)) {
+							struct.writeLine("--- Output:");
+							struct.writeLine(Std.string(proc.stdout));
+						}
+						if (Process.hadData(proc.stderr)) {
+							struct.writeLine("--- Errors:");
+							struct.writeLine(Std.string(proc.stderr));
+						}
+					}
+					if (proc.status != 0) {
+						Interaction.displayError("The last CPPIA compilation failed!");
+					}
 				}));
 			}
 		}));

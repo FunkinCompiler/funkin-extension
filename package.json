@@ -2,7 +2,7 @@
 	"name": "funkin-compiler",
 	"publisher": "mikolka9144",
 	"displayName": "Funkin Compiler IDE",
-	"version": "0.8.5",
+	"version": "0.9.0",
 	"description": "A complete environment for making \"Friday Night Funkin'\" (V-Slice) mods!",
 	"categories": [
 		"Programming Languages",
@@ -75,6 +75,16 @@
 						"type": "array",
 						"default": [
 							"https://raw.githubusercontent.com/FunkinCompiler/fcpkg-cdn/refs/heads/master/full-sources.json"
+						]
+					},
+					"funkinCompiler.classPaths": {
+						"description": "List of directories Funkin Compiler should check when looking for *.hx/*.hxc script files. Such scripts will be available as autocomplete options!",
+						"type": "array",
+						"default": [
+							"scripts",
+							"ui/scripts",
+							"gameplay/scripts",
+							"cppia-src"
 						]
 					}
 				}
@@ -278,12 +288,30 @@
 				}
 			},
 			{
+				"type": "funk-fcpkg",
+				"required": ["downloadOnly","targetDirectory"],
+				"properties": {
+					"downloadOnly": {
+						"type": "boolean",
+						"description": "If set to true, skips any code patching included in fcpkg"
+					},
+					"targetDirectory": {
+						"type": "string",
+						"description": "The relative path of the target folder for the fcpkg."
+					},					
+					"downloadStageDirectory": {
+						"type": "string",
+						"description": "If set, resumes installation from this directory's contents."
+					}
+				}
+			},
+			{
 				"type": "funk-pc",
 				"required": [],
 				"properties": {
 					"modName": {
 						"type": "string",
-						"description": "THe name to use for the mod. If you have the mod with the same name, this task will override it!"
+						"description": "The name to use for the mod. If you have the mod with the same name, this task will override it!"
 					}
 				}
 			}

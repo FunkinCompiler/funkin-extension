@@ -1,6 +1,11 @@
 package mikolka.utils;
 
 class JsonUtils {
+	/**
+	* Merges two objects into one. Usefur for providing default values for parsed JSON objects.
+	*
+	* This is actually a P-Slice utility 
+	**/
     public static function mergeWithJson(target:Dynamic,source:Dynamic,?ignoreFields:Array<String>):Dynamic{
 		if(ignoreFields == null) ignoreFields = [];
 

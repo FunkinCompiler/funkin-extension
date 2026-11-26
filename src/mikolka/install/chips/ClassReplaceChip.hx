@@ -8,19 +8,25 @@ import mikolka.install.backend.TaskChips;
 using StringTools;
 
 class ClassReplaceChip {
-    var haxePatchesPath:String;
+    var haxePatchesPath:Null<String>;
     var haxelib_path:String;
     var writeLine:String ->Void;
 
-    public function new(haxePatchesPath:String,haxelib_path:String,writeLine:String ->Void) {
+    public function new(haxePatchesPath:Null<String>,haxelib_path:String,writeLine:String ->Void) {
         this.haxePatchesPath = haxePatchesPath;
         this.haxelib_path = haxelib_path;
         this.writeLine = writeLine;
     }
     public function task(resolve:Void->Void, deny:String->Void,ctx:TaskChips) {
-        var full_path = Path.join([haxelib_path,haxePatchesPath]);
-        FileManager.scanDirectory(full_path,onFile,(x) ->{});
-        resolve();
+        if(haxePatchesPath.isNull()){
+            writeLine("Full replace directory in manifest is null! As such, we'll skip this step.");
+            resolve();
+        }
+        else{
+            var full_path = Path.join([haxelib_path,haxePatchesPath]);
+            FileManager.scanDirectory(full_path,onFile,(x) ->{});
+            resolve();
+        }
     }
     private function onFile(filename:String) {
         trace(filename);

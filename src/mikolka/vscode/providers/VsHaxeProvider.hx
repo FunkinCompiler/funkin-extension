@@ -1,5 +1,6 @@
 package mikolka.vscode.providers;
 
+import js.Node;
 import vscode.ProgressLocation;
 import mikolka.config.MetadataParser;
 import mikolka.config.VsCodeConfig;
@@ -37,12 +38,15 @@ class VsHaxeProvider extends DisposableProvider {
 				if (VsCodeConfig.instance.DEBUG)
 					trace(hxml_path);
 				var hxml = File.getContent(hxml_path);
-				
-				provideArguments(haxeApi.parseHxmlToArguments(hxml)
-					.filterInto(s -> !s.contains("--macro") && !s.startsWith("include"))
-				);
+				HaxeHelper.applyHaxelibPath();
+				var haxe_args = haxeApi.parseHxmlToArguments(hxml);
+				haxe_args = haxe_args.filterInto(s -> !s.contains("--macro") && !s.startsWith("include"));
+				haxe_args = VsCodeConfig.instance.FC_CLASSPATHS.mapInto(s -> "-cp "+s).concat(haxe_args);
+				provideArguments(haxe_args);
 			},
-			deactivate: () -> {}
+			deactivate: () -> {
+				HaxeHelper.resetHaxelibPath();
+			}
 		}));
 		addDisposable(haxeApi.registerHaxeInstallationProvider("Funkin IDE Haxe", {
 			activate: provideInstallation -> {
@@ -80,6 +84,7 @@ class VsHaxeProvider extends DisposableProvider {
 	/**
 		Checks and asks to apply a patch for the .hxc files.
 		This also makes a backup in case anything goes wrong.
+		** https://github.com/vshaxe/vshaxe/issues/698
 	**/
 	private function checkVshaxePatch() {
 		final jsPath = Path.join([Vscode.extensions.getExtension("nadako.vshaxe").extensionPath, "server/bin/"]);

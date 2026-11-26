@@ -8,6 +8,7 @@ import mikolka.helpers.ModeManager.FilePatternMode;
 import mikolka.vscode.providers.commands.*;
 import mikolka.vscode.providers.StartupInit;
 import mikolka.vscode.providers.tasks.AdbTask;
+import mikolka.vscode.providers.tasks.FcpkgDevUtils;
 import mikolka.vscode.providers.VsHaxeProvider;
 import mikolka.vscode.providers.diagnostics.DiagnosticRegistry;
 
@@ -16,8 +17,8 @@ class Main {
 	public static final INSTALL_VERSION:Version = Version.stringToVersion("1.1.0");
 	public static final MANIFEST_VERSION:String = "1.1.0";
 
-	public static final HAXE_VERSION:String = "v1.1";
-    public static final HAXE_GITHUB_TAG:String = "4.3.7-2";
+	public static final HAXE_VERSION:String = "v1.2";
+    public static final HAXE_GITHUB_TAG:String = "4.3.7-3";
 
 	public static final VSLICE_MOD = "mode2";
 	public static final FUNKIN_ASSETS = "mode3";
@@ -57,6 +58,7 @@ class Main {
 			new HaxelibsFolderCommand(context),
 			new NewCommand(context),
 			new CppiaMakeTask(context),
+			new FcpkgDevUtils(context),
 			new SetHaxelibCommand(context),
 			new SetupCommand(context),
 			new CPPIACompile(context)
