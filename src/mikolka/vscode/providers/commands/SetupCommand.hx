@@ -34,6 +34,7 @@ class SetupCommand extends DisposableCommand {
 		var taskResult = TaskChips.runChips([MiscEnvChecks.waitForVsHaxe, pickHaxelibRepo]);
 		taskResult.then((_:Dynamic) -> {
 			FunkinUIProvider.instance?.updateLabel();
+			Vscode.commands.executeCommand("haxe.restartLanguageServer");
 			Interaction.displayInformation(Language.FUNKIN_SETUP_COMPLETED_SUCCESSFULLY).then(_ -> {
 				commandOutput.hide();
 			});
