@@ -1,6 +1,6 @@
 package mikolka;
 
-import haxe.PosInfos;
+import funkin.modding.module.Module;
 import haxe.Log;
 import funkin.Assets;
 import haxe.ds.StringMap;
@@ -10,7 +10,6 @@ import funkin.modding.ModStore;
 import haxe.Json;
 import flixel.FlxG;
 import funkin.util.ReflectUtil;
-import funkin.modding.module.ScriptedModule;
 import funkin.util.plugins.ReloadAssetsDebugPlugin;
 import funkin.modding.events.ScriptEvent;
 import openfl.net.Socket;
@@ -20,7 +19,7 @@ using StringTools;
 /**
  * This is example module showing how to manipulate game's states
  */
-class FunkServer extends ScriptedModule {
+class FunkServer extends Module {
 	var reference:Socket;
 	var reload:ReloadAssetsDebugPlugin;
 	var sockBuf:BytesBuffer;
@@ -35,6 +34,7 @@ class FunkServer extends ScriptedModule {
 
 	override function onCreate(event:ScriptEvent) {
 		reference = ModStore.register("funkin-compiler-socket", new Socket());
+		trace("Removing debug plugins!");
 		FlxG.plugins.removeAllByType(ReloadAssetsDebugPlugin);
 		var ipTarget:String = "127.0.0.1";
 
@@ -55,12 +55,14 @@ class FunkServer extends ScriptedModule {
 		}
 		if (FlxG.keys.justPressed.F5) {
 			sendEvent("ingame-reload", [], -1);
+			FlxG.plugins.addPlugin(reload);
 			reload.reload();
 		}
 	}
 
 	function onEventCapture(event:String, values:Array<String>, id:Int) {
 		if (event == "restart") {
+			FlxG.plugins.addPlugin(reload);
 			reload.reload();
 		} else if (event == "execute") {
 			if (values.length == 0) {
@@ -106,7 +108,7 @@ class FunkServer extends ScriptedModule {
 		reference.flush();
 	}
 
-	function traceToSocket(v:Dynamic, ?infos:PosInfos):Void {
+	function traceToSocket(v:Dynamic, ?infos:haxe.PosInfos):Void {
 		if (!reference.connected)
 			return;
 		sendEvent("trace", [Log.formatOutput(v, infos)], -1);

@@ -1,5 +1,6 @@
 package mikolka;
 
+import mikolka.vscode.providers.ui.FunkinUIProvider;
 import mikolka.vscode.providers.tasks.CppiaMakeTask;
 import thx.semver.Version;
 import mikolka.vscode.providers.tasks.PCCopyTask;
@@ -61,7 +62,9 @@ class Main {
 			new FcpkgDevUtils(context),
 			new SetHaxelibCommand(context),
 			new SetupCommand(context),
-			new CPPIACompile(context)
+			new CPPIACompile(context),
+			new QuickMenuCommand(context),
+			new FunkinUIProvider(context)
 			
 		];
 		startup.runStartupChecks();

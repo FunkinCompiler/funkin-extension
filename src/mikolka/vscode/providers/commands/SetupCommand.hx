@@ -1,5 +1,6 @@
 package mikolka.vscode.providers.commands;
 
+import mikolka.vscode.providers.ui.FunkinUIProvider;
 import mikolka.install.chips.MiscEnvChecks;
 import mikolka.install.FcpkgInstaller;
 import mikolka.install.backend.TaskChips;
@@ -32,6 +33,7 @@ class SetupCommand extends DisposableCommand {
 	private function command_setup() {
 		var taskResult = TaskChips.runChips([MiscEnvChecks.waitForVsHaxe, pickHaxelibRepo]);
 		taskResult.then((_:Dynamic) -> {
+			FunkinUIProvider.instance?.updateLabel();
 			Interaction.displayInformation(Language.FUNKIN_SETUP_COMPLETED_SUCCESSFULLY).then(_ -> {
 				commandOutput.hide();
 			});

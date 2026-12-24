@@ -71,14 +71,6 @@ class VsHaxeProvider extends DisposableProvider {
 			'${HaxeHelper.getHaxelibExecutable().shellPath()} config').replace("\n", ""));
 		var user_repo = Path.removeTrailingSlashes(VsCodeConfig.instance.HAXELIB_PATH);
 
-		if (haxelib_repo != user_repo) {
-			Vscode.window.showWarningMessage(Language.STARTUP_SETUP_DIFFERENT_HAXELIB, "Yes", "No").then(s -> {
-				if (s == "Yes") {
-					Vscode.commands.executeCommand("mikolka.setHaxelib");
-				};
-			});
-			return;
-		}
 	}
 
 	/**

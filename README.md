@@ -154,7 +154,7 @@ For ".fcpkg" developers, you can run ``Funkin CPPIA: Compile CPPIA SDK for curre
 
 Many `.json` files in your mod will get additional type hints, letting you check the syntax and see what you can type into them.
 
-### Nearly all features of haxe's autocompletion server, including:
+### All features of haxe's autocompletion server, including:
   - #### Code autocompletion
     <img src="./readme-images/autocompletion.png" alt="While typing the code, you'll be able to see a box with possible things you might've wanted to type." width="600"/>
   - #### Code formatting
@@ -172,12 +172,6 @@ Many `.json` files in your mod will get additional type hints, letting you check
 <img src="./readme-images/blacklist.png" alt="Why was it added??? Like, no one asked for it." width="600"/>
 
 The extension will also warn you when importing a known blacklisted class *(Yes, ``FlxSave`` is not blacklisted anymore)*. In most scenarios, trying to import such a class will likely disable the faulty scripted class entirely. You should avoid doing that.
-
-## How to Install
-
-1. Install [Haxe](https://haxe.org/download/)
-3. Install this extension.
-4. Run `Funkin FCPKG: Setup haxelib` command to install necessary dependencies (You will be asked to select a folder to install haxelibs into).
 
 ### For mode 2 (V-Slice mods)
 

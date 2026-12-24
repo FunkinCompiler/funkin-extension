@@ -6,8 +6,6 @@ class Language {
         "Looks like you don't have Funkin Compiler initialised. Would you like to do it now?";    
     public static inline final STARTUP_SETUP_MISSING_TITLE:String = 
         "Startup warning";
-    public static inline final STARTUP_SETUP_DIFFERENT_HAXELIB:String = 
-        "Looks like you don't have Funkin Compiler's haxelib folder set. Would you like to set it now?";
 
     public static inline final UTILS_SELECT_WORKSPACE_FOLDER:String = "Select a folder...";
 
@@ -31,7 +29,7 @@ class Language {
     public static inline final PICK_FILE_BUTTON:String = "Pick a file";
     public static inline final PICK_FOLDER_BUTTON:String = "Pick a folder";
 
-    public static inline final STARTUP_RUNNING_INFO:String = "Funkin IDE is up! If you enjoy using this extension, be sure to share it with others!";
+    public static inline final STARTUP_RUNNING_INFO:String = "Funkin IDE is up! Check out the new quick menu button in the bottom-left corner!";
 
     public static inline final SELECT_FNF_INSTANCE_TO_LAUNCH:String = "Select FNF instance to launch";
     public static inline final PATH_UPDATED_TRY_AGAIN:String = "Path updated! Try launching the game again.";

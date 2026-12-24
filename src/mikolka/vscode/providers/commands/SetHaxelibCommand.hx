@@ -1,5 +1,6 @@
 package mikolka.vscode.providers.commands;
 
+import mikolka.vscode.providers.ui.FunkinUIProvider;
 import haxe.Exception;
 import mikolka.vscode.definitions.DisposableCommand;
 import mikolka.config.VsCodeConfig;
@@ -77,6 +78,7 @@ class SetHaxelibCommand extends DisposableCommand {
 			cfg.HAXELIB_PATH = full_path;
 			HaxeHelper.applyHaxelibPath();
 			trace(cfg.HAXELIB_PATH);
+			FunkinUIProvider.instance?.updateLabel();
 			Vscode.commands.executeCommand("haxe.restartLanguageServer");
 		
 		}, (reason) -> {
